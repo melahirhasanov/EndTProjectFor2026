@@ -365,10 +365,12 @@ i {
   transition: all 0.3s;
 }
 
+/* No transition for visibility here, so the input can get focus at once */
 .search-form.open {
   right: 30px;
   visibility: visible;
   opacity: 1;
+  transition: right 0.3s, opacity 0.3s;
 }
 
 .search-form input {
@@ -438,4 +440,24 @@ i {
 
 .footer-bottom a {
   color: var(--green);
+}
+
+/* ---------- Scroll up button ---------- */
+.scroll-up {
+  position: fixed;
+  right: 40px;
+  bottom: 40px;
+  z-index: 5;
+  width: 40px;
+  height: 40px;
+  font-size: 18px;
+  visibility: hidden;
+  opacity: 0;
+  color: #ffffff;
+  background-color: var(--green);
+}
+
+.scroll-up.show {
+  visibility: visible;
+  opacity: 1;
 }
