@@ -384,6 +384,20 @@ i {
   width: 40px;
 }
 
+/* ---------- Page banner ---------- */
+.page-banner {
+  padding: 230px 15px;
+  text-align: center;
+  background: url("../images/bg/page-banner.jpg") no-repeat center / cover;
+}
+
+.page-banner h1 {
+  font-size: 40px;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
 /* ---------- Home: hero slider ---------- */
 .hero {
   position: relative;
@@ -507,6 +521,91 @@ i {
 .hero-dots button:hover::before,
 .hero-dots .active::before {
   background-color: #ffffff;
+}
+
+/* ---------- Home: banners ---------- */
+.banners {
+  padding-top: 120px;
+}
+
+.banners .container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px 24px;
+}
+
+.banner {
+  position: relative;
+}
+
+.banner img {
+  width: 100%;
+}
+
+.banner-content {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.banner-content h2 {
+  margin-bottom: 16px;
+  font-size: 36px;
+  line-height: 40px;
+}
+
+.banner-content span {
+  display: block;
+  font-size: 28px;
+}
+
+.banner-content a {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.banner-content b {
+  color: var(--red);
+}
+
+.banner-gifts {
+  right: 35px;
+}
+
+.banner-gifts h2 {
+  margin-bottom: 23px;
+  font-size: 40px;
+  line-height: 44px;
+  color: #ffffff;
+}
+
+.banner-gifts a {
+  padding: 4px 25px;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  border-radius: 5px;
+}
+
+.banner-gifts a:hover {
+  color: var(--red);
+  background-color: #ffffff;
+}
+
+.banner-offer {
+  left: 45px;
+}
+
+.banner-offer a {
+  line-height: 16px;
+  color: var(--red);
+  border-bottom: 1px solid var(--red);
+}
+
+.banner-offer a:hover {
+  color: var(--dark);
+  border-color: var(--dark);
 }
 
 /* ---------- Footer ---------- */
