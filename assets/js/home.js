@@ -1,0 +1,19 @@
+"use strict";
+
+// ---------- Hero slider: slides fade, the text comes from both sides ----------
+const hero = document.querySelector(".hero");
+const heroSlides = [...document.querySelectorAll(".hero-slide")];
+const heroDots = [...document.querySelectorAll(".hero-dots button")];
+let heroIndex = 0;
+
+function showHeroSlide(index) {
+  heroIndex = (index + heroSlides.length) % heroSlides.length;
+  setActive(heroSlides, heroIndex);
+  setActive(heroDots, heroIndex);
+}
+
+heroDots.forEach((dot, index) => {
+  dot.addEventListener("click", () => showHeroSlide(index));
+});
+
+addSwipe(hero, (step) => showHeroSlide(heroIndex + step));

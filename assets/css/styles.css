@@ -384,6 +384,131 @@ i {
   width: 40px;
 }
 
+/* ---------- Home: hero slider ---------- */
+.hero {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+/* All slides lie on each other, only the active one is visible */
+.hero-slide {
+  grid-area: 1 / 1;
+  padding: 280px 0;
+  visibility: hidden;
+  opacity: 0;
+  background-position: center;
+  background-size: cover;
+  transition: opacity 0.5s, visibility 0.5s;
+}
+
+.hero-slide.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+.hero-slide-1 {
+  background-image: url("../images/hero/1.jpg");
+}
+
+.hero-slide-2 {
+  background-image: url("../images/hero/2.jpg");
+}
+
+.hero-content {
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 0 30px;
+  text-align: center;
+  color: #ffffff;
+}
+
+/* Odd lines come from the left, even lines from the right */
+.hero-content > * {
+  transform: translateX(100px);
+  transition: transform 1s, color 0.3s, background-color 0.3s;
+}
+
+.hero-content > :nth-child(odd) {
+  transform: translateX(-100px);
+}
+
+.hero-slide.active .hero-content > * {
+  transform: translateX(0);
+}
+
+.hero-content h2 {
+  margin-bottom: 3px;
+  font-size: 50px;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.hero-content .hero-title {
+  margin-bottom: 14px;
+  font-size: 100px;
+  font-weight: 700;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.hero-content p {
+  margin-bottom: 31px;
+  font-size: 20px;
+  line-height: 32px;
+}
+
+.hero-content a {
+  display: inline-block;
+  padding: 10px 35px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border: 2px solid #ffffff;
+  border-radius: 10px;
+}
+
+.hero-content a:hover {
+  color: var(--red);
+  background-color: #ffffff;
+}
+
+.hero-dots {
+  position: absolute;
+  bottom: 25px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.hero-dots button,
+.testimonial-dots button {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid #ffffff;
+  border-radius: 50%;
+}
+
+.hero-dots button::before,
+.testimonial-dots button::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transition: all 0.3s;
+}
+
+.hero-dots button:hover::before,
+.hero-dots .active::before {
+  background-color: #ffffff;
+}
+
 /* ---------- Footer ---------- */
 .footer {
   color: #e8e8e8;
