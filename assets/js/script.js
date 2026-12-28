@@ -1,6 +1,6 @@
 "use strict";
 
-// Code that every page uses: header, scroll up button
+// Code that every page uses: header, mini cart, scroll up button
 
 // ---------- Sticky menu ----------
 const headerTop = document.querySelector(".header-top");
@@ -49,3 +49,69 @@ searchButton.addEventListener("click", () => {
     searchForm.querySelector("input").focus();
   }
 });
+
+// ---------- Mini cart ----------
+const miniCart = document.querySelector(".mini-cart");
+const miniCartButton = document.querySelector(".mini-cart-button");
+
+function setMiniCartOpen(isOpen) {
+  miniCart.classList.toggle("open", isOpen);
+  miniCartButton.setAttribute("aria-expanded", isOpen);
+}
+
+function renderMiniCart() {
+  const cart = getCart();
+
+  document.querySelector(".cart-count").textContent = getCartCount();
+  document.querySelector(".mini-cart-total span").textContent = formatPrice(getCartTotal());
+
+  if (cart.length === 0) {
+    document.querySelector(".mini-cart-items").innerHTML = "<p>Your cart is empty.</p>";
+    return;
+  }
+
+  document.querySelector(".mini-cart-items").innerHTML = cart
+    .map((item) => {
+      const product = findProduct(item.id);
+      return `
+        <div class="mini-cart-item">
+          <a href="${productLink(product)}"><img src="${productImage(product)}" alt=""></a>
+          <div>
+            <a href="${productLink(product)}">${product.name}</a>
+            <p>${item.quantity} x ${formatPrice(product.price)}</p>
+          </div>
+          <button type="button" data-remove-cart="${product.id}" aria-label="Remove ${product.name}">
+            <i class="fa-regular fa-trash-can"></i>
+          </button>
+        </div>`;
+    })
+    .join("");
+}
+
+miniCartButton.addEventListener("click", () => {
+  setMiniCartOpen(!miniCart.classList.contains("open"));
+});
+
+// ---------- Clicks on remove buttons ----------
+document.addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+
+  if (!event.target.closest(".account-menu")) {
+    setMiniCartOpen(false);
+  }
+
+  if (!button) {
+    return;
+  }
+
+  const { removeCart } = button.dataset;
+
+  if (removeCart) {
+    removeFromCart(Number(removeCart));
+  }
+});
+
+document.addEventListener("listchange", renderMiniCart);
+// The "storage" event comes when the lists change in another tab
+window.addEventListener("storage", () => document.dispatchEvent(new Event("listchange")));
+renderMiniCart();
