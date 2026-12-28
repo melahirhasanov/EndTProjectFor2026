@@ -1,6 +1,6 @@
 "use strict";
 
-// Code that every page uses: header, mini cart, scroll up button
+// Code that every page uses: header, mini cart, product cards, scroll up button
 
 // ---------- Sticky menu ----------
 const headerTop = document.querySelector(".header-top");
@@ -92,7 +92,51 @@ miniCartButton.addEventListener("click", () => {
   setMiniCartOpen(!miniCart.classList.contains("open"));
 });
 
-// ---------- Clicks on remove buttons ----------
+// ---------- Product cards (home and shop pages) ----------
+const productList = document.querySelector(".product-list");
+
+function renderProducts(list) {
+  productList.innerHTML = list
+    .map(
+      (product) => `
+        <article class="product">
+          <div class="product-image">
+            <a href="${productLink(product)}"><img src="${productImage(product)}" alt="${product.name}"></a>
+            <button class="product-wishlist" type="button" data-wishlist="${product.id}" aria-label="Add ${product.name} to wishlist">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+            ${product.isNew ? '<span class="product-label">New</span>' : ""}
+          </div>
+          <h3><a href="${productLink(product)}">${product.name}</a></h3>
+          <a class="product-category" href="${root}pages/shop.html">Catalog</a>
+          <p class="product-price">$${product.price}</p>
+          <button class="button" type="button" data-add-cart="${product.id}">Add to cart</button>
+        </article>`
+    )
+    .join("");
+
+  updateHearts();
+}
+
+// A full heart means the product is in the wishlist
+function updateHearts() {
+  document.querySelectorAll("[data-wishlist]").forEach((button) => {
+    const isActive = isInWishlist(Number(button.dataset.wishlist));
+    button.classList.toggle("active", isActive);
+    button.setAttribute("aria-pressed", isActive);
+    button.querySelector("i").className = `${isActive ? "fa-solid" : "fa-regular"} fa-heart`;
+  });
+}
+
+function showAdded(button) {
+  button.textContent = "Added";
+  clearTimeout(button.timer);
+  button.timer = setTimeout(() => {
+    button.textContent = "Add to cart";
+  }, 1000);
+}
+
+// ---------- Clicks on add / remove buttons ----------
 document.addEventListener("click", (event) => {
   const button = event.target.closest("button");
 
@@ -104,14 +148,26 @@ document.addEventListener("click", (event) => {
     return;
   }
 
-  const { removeCart } = button.dataset;
+  const { addCart, wishlist, removeCart, removeWishlist } = button.dataset;
 
-  if (removeCart) {
+  if (addCart) {
+    addToCart(Number(addCart));
+    showAdded(button);
+  } else if (wishlist) {
+    toggleWishlist(Number(wishlist));
+  } else if (removeCart) {
     removeFromCart(Number(removeCart));
+  } else if (removeWishlist) {
+    removeFromWishlist(Number(removeWishlist));
   }
 });
 
-document.addEventListener("listchange", renderMiniCart);
+function renderHeaderAndHearts() {
+  renderMiniCart();
+  updateHearts();
+}
+
+document.addEventListener("listchange", renderHeaderAndHearts);
 // The "storage" event comes when the lists change in another tab
 window.addEventListener("storage", () => document.dispatchEvent(new Event("listchange")));
-renderMiniCart();
+renderHeaderAndHearts();

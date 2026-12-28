@@ -1,5 +1,7 @@
 "use strict";
 
+renderProducts(products);
+
 // ---------- Hero slider: slides fade, the text comes from both sides ----------
 const hero = document.querySelector(".hero");
 const heroSlides = [...document.querySelectorAll(".hero-slide")];
