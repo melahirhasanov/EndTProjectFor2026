@@ -12,6 +12,7 @@
   <script src="../assets/js/products.js" defer></script>
   <script src="../assets/js/storage.js" defer></script>
   <script src="../assets/js/script.js" defer></script>
+  <script src="../assets/js/contact.js" defer></script>
 </head>
 
 <body data-root="../">
@@ -96,7 +97,40 @@
       <h1>Contact us</h1>
     </section>
 
-    <section class="contact"></section>
+    <section class="contact">
+      <div class="contact-box">
+        <div class="contact-info">
+          <h2>Contact Info</h2>
+          <p>It is a long established fact that a reader will be distracted by the readable content of a page when
+            looking at its layout.</p>
+          <ul>
+            <li><span>Address:</span> House 09, Road 3, Dhaka</li>
+            <li><span>Email:</span> christ@email.com</li>
+            <li><span>Phone:</span> +99 854 785 65</li>
+          </ul>
+          <div class="social">
+            <a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.twitter.com" target="_blank" rel="noopener" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+            <a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.pinterest.com" target="_blank" rel="noopener" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+          </div>
+        </div>
+
+        <div class="contact-message">
+          <h2>Send Your Message</h2>
+          <form class="contact-form">
+            <input type="text" placeholder="Your Name" aria-label="Your name" required>
+            <input type="email" placeholder="Your Email" aria-label="Your email" required>
+            <textarea placeholder="Your Message" aria-label="Your message" required></textarea>
+            <button type="submit">Submit</button>
+          </form>
+          <p class="form-message" role="status"></p>
+        </div>
+      </div>
+
+      <iframe class="contact-map" title="Map" loading="lazy"
+        src="https://maps.google.com/maps?q=30.2500,-97.7550&amp;z=15&amp;output=embed"></iframe>
+    </section>
   </main>
 
   <footer class="footer">

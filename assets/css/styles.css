@@ -902,6 +902,101 @@ i {
   border-color: var(--dark);
 }
 
+/* ---------- Contact ---------- */
+.contact {
+  padding-top: 120px;
+  background-color: #ffffff;
+}
+
+.contact-box {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  max-width: 890px;
+  margin: 0 auto -190px;
+  padding: 70px;
+  background-color: #ffffff;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Vertical line on the left side of the box */
+.contact-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 30px;
+  width: 1px;
+  height: 100%;
+  background-color: #e9e9e9;
+}
+
+.contact-box h2 {
+  margin-bottom: 30px;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.contact-info ul {
+  margin: 16px 0 14px;
+}
+
+.contact-info li {
+  margin-bottom: 5px;
+}
+
+.contact-info span {
+  margin-right: 6px;
+  color: var(--dark);
+}
+
+.contact-info .social a:hover {
+  color: var(--green);
+}
+
+.contact-message {
+  padding-left: 90px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  display: block;
+  width: 100%;
+  height: 38px;
+  margin-bottom: 8px;
+  padding: 6px 17px;
+  font-size: 13px;
+  border: 1px solid #e9e9e9;
+}
+
+.contact-form textarea {
+  height: 90px;
+  resize: none;
+}
+
+.contact-form button {
+  height: 38px;
+  padding: 6px 44px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: 1px solid #e9e9e9;
+}
+
+.contact-form button:hover {
+  color: #ffffff;
+  background-color: var(--green);
+  border-color: var(--green);
+}
+
+.contact-map {
+  display: block;
+  width: 100%;
+  height: 620px;
+  border: none;
+}
+
 /* ---------- Footer ---------- */
 .footer {
   color: #e8e8e8;
