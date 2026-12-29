@@ -12,6 +12,7 @@
   <script src="../assets/js/products.js" defer></script>
   <script src="../assets/js/storage.js" defer></script>
   <script src="../assets/js/script.js" defer></script>
+  <script src="../assets/js/shop.js" defer></script>
 </head>
 
 <body data-root="../">
@@ -96,7 +97,23 @@
       <h1>Shop page</h1>
     </section>
 
-    <section class="products"></section>
+    <section class="shop">
+      <div class="container">
+        <!-- Cards come from assets/js/products.js -->
+        <div class="product-list"></div>
+        <p class="empty-message" hidden>No products found.</p>
+
+        <nav class="pagination" aria-label="Pagination">
+          <button class="active" type="button">1</button>
+          <button type="button">2</button>
+          <button type="button">3</button>
+          <button type="button">4</button>
+          <button type="button">5</button>
+          <button type="button">6</button>
+          <button class="pagination-next" type="button" aria-label="Next page"><i class="fa-solid fa-angle-right"></i></button>
+        </nav>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">

@@ -692,6 +692,34 @@ i {
   text-align: center;
 }
 
+/* ---------- Shop: pagination ---------- */
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 80px;
+}
+
+.pagination button {
+  width: 26px;
+  height: 26px;
+  border-radius: 3px;
+}
+
+.pagination button:hover,
+.pagination .active {
+  background-color: #dae0e8;
+}
+
+.pagination .pagination-next {
+  color: #ffffff;
+  background-color: var(--dark);
+}
+
+.pagination .pagination-next:hover {
+  background-color: var(--green);
+}
+
 /* ---------- Home: customer reviews ---------- */
 .testimonial {
   padding: 100px 0 65px;
