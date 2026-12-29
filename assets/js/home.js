@@ -31,3 +31,12 @@ reviewDots.forEach((dot, index) => {
 });
 
 addSwipe(document.querySelector(".testimonial-slider"), reviews.move);
+
+// ---------- Newsletter ----------
+const newsletterForm = document.querySelector(".newsletter-form");
+
+newsletterForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  document.querySelector(".form-message").textContent = "Thank you for subscribing!";
+  newsletterForm.reset();
+});

@@ -754,6 +754,126 @@ i {
   border-color: var(--gray);
 }
 
+/* ---------- Home: newsletter ---------- */
+.newsletter {
+  padding: 100px 0 85px;
+  text-align: center;
+}
+
+.newsletter .section-title {
+  margin-bottom: 20px;
+}
+
+.newsletter .section-title + p {
+  max-width: 710px;
+  margin: 0 auto 55px;
+  font-size: 17px;
+  line-height: 27px;
+}
+
+.newsletter-form {
+  display: inline-flex;
+  max-width: 100%;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
+}
+
+.newsletter-form input {
+  width: 364px;
+  min-width: 0;
+  height: 45px;
+  padding: 10px 20px;
+  border: none;
+}
+
+.newsletter-form button {
+  padding: 10px 34px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #ffffff;
+  background-color: var(--green);
+}
+
+.newsletter-form button:hover {
+  background-color: #92bd37;
+}
+
+/* ---------- Home: blog ---------- */
+.blog {
+  padding: 100px 0 120px;
+  background-color: var(--light-dark);
+  scroll-margin-top: 80px;
+}
+
+.blog-image {
+  position: relative;
+  display: block;
+}
+
+.blog-image img {
+  width: 100%;
+}
+
+/* Two light layers grow from opposite corners on hover */
+.blog-image::before,
+.blog-image::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  background-color: rgba(255, 255, 255, 0.1);
+  transition: all 0.4s;
+}
+
+.blog-image::before {
+  top: 0;
+  left: 0;
+}
+
+.blog-image::after {
+  right: 0;
+  bottom: 0;
+}
+
+.blog-item:hover .blog-image::before,
+.blog-item:hover .blog-image::after {
+  width: 100%;
+  height: 100%;
+}
+
+.blog-date {
+  padding-top: 23px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.blog-date span {
+  color: var(--dark);
+}
+
+.blog-item h3 {
+  margin-bottom: 17px;
+  font-size: 22px;
+  line-height: 26px;
+}
+
+.blog-item h3 a:hover {
+  color: var(--green);
+}
+
+.read-more {
+  display: inline-block;
+  margin-top: 16px;
+  font-style: italic;
+  line-height: 16px;
+  color: var(--green);
+  border-bottom: 1px solid var(--green);
+}
+
+.read-more:hover {
+  color: var(--dark);
+  border-color: var(--dark);
+}
+
 /* ---------- Footer ---------- */
 .footer {
   color: #e8e8e8;
