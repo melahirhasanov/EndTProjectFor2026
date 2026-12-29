@@ -1293,6 +1293,82 @@ i {
   border: 1px solid #dee2e6;
 }
 
+/* ---------- Cart and wishlist tables ---------- */
+.list-section {
+  padding: 120px 0 90px;
+}
+
+.table-wrapper {
+  margin-bottom: 30px;
+  overflow-x: auto;
+}
+
+.list-table {
+  width: 100%;
+  min-width: 976px;
+  text-align: center;
+  border-collapse: collapse;
+}
+
+.list-table th,
+.list-table td {
+  border: 1px solid #e0e0e0;
+}
+
+.list-table th {
+  font-weight: 400;
+  line-height: 54px;
+  text-transform: uppercase;
+  color: var(--dark);
+}
+
+.list-table th:first-child {
+  width: 80px;
+}
+
+.list-table th:nth-child(2) {
+  width: 140px;
+}
+
+.list-table th:nth-child(3) {
+  width: 300px;
+}
+
+.list-table .empty-row {
+  padding: 50px;
+  font-size: 18px;
+}
+
+.table-image {
+  display: block;
+  width: 100px;
+  margin: 15px auto;
+}
+
+.table-name {
+  font-size: 18px;
+  color: var(--dark);
+}
+
+.table-name:hover,
+.table-remove:hover {
+  color: var(--red);
+}
+
+.table-remove {
+  font-size: 18px;
+}
+
+.in-stock {
+  text-transform: uppercase;
+  color: #30b878;
+}
+
+.list-section .button {
+  padding: 8px 25px;
+  font-size: 12px;
+}
+
 /* ---------- Footer ---------- */
 .footer {
   color: #e8e8e8;

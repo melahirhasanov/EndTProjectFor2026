@@ -12,6 +12,7 @@
   <script src="../assets/js/products.js" defer></script>
   <script src="../assets/js/storage.js" defer></script>
   <script src="../assets/js/script.js" defer></script>
+  <script src="../assets/js/wishlist.js" defer></script>
 </head>
 
 <body data-root="../">
@@ -96,7 +97,27 @@
       <h1>Wishlist</h1>
     </section>
 
-    <section class="wishlist"></section>
+    <section class="list-section">
+      <div class="container">
+        <!-- Rows are filled by assets/js/wishlist.js -->
+        <div class="table-wrapper">
+          <table class="list-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Image</th>
+                <th>Product name</th>
+                <th>Stock status</th>
+                <th>Price</th>
+                <th>Add to cart</th>
+                <th>Remove</th>
+              </tr>
+            </thead>
+            <tbody class="wishlist-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
