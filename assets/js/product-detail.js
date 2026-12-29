@@ -4,6 +4,8 @@
 const product = findProduct(new URLSearchParams(location.search).get("id")) || products[0];
 
 document.title = `${product.name} | Christ - Christmas Gift Shop`;
+document.querySelector(".detail-name").textContent = product.name;
+document.querySelector(".detail-price").textContent = formatPrice(product.price);
 
 // ---------- Gallery ----------
 const gallery = document.querySelector(".gallery");
@@ -35,3 +37,48 @@ if (product.id === 1) {
   gallery.classList.add("single");
   mainTrack.innerHTML = `<img src="${productImage(product)}" alt="${product.name}">`;
 }
+
+// ---------- Quantity and cart ----------
+const quantityInput = document.querySelector(".quantity input");
+
+function getQuantity() {
+  return Math.max(1, parseInt(quantityInput.value, 10) || 1);
+}
+
+document.querySelectorAll(".quantity button").forEach((button) => {
+  button.addEventListener("click", () => {
+    quantityInput.value = Math.max(1, getQuantity() + Number(button.dataset.step));
+  });
+});
+
+quantityInput.addEventListener("change", () => {
+  quantityInput.value = getQuantity();
+});
+
+const addButton = document.querySelector(".detail-add");
+
+addButton.addEventListener("click", () => {
+  addToCart(product.id, getQuantity());
+  showAdded(addButton);
+});
+
+// ---------- Wishlist, email, print ----------
+document.querySelector(".detail-wishlist").dataset.wishlist = product.id;
+updateHearts();
+
+document.querySelector(".detail-email").href =
+  `mailto:?subject=${encodeURIComponent(product.name)}&body=${encodeURIComponent(location.href)}`;
+
+document.querySelector(".detail-print").addEventListener("click", () => window.print());
+
+// ---------- Tabs ----------
+const tabButtons = document.querySelectorAll(".tab-buttons button");
+
+tabButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    document.querySelector(".tab-buttons .active").classList.remove("active");
+    document.querySelector(".tab.active").classList.remove("active");
+    button.classList.add("active");
+    document.getElementById(button.dataset.tab).classList.add("active");
+  });
+});

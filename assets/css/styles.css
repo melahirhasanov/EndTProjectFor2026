@@ -1088,6 +1088,211 @@ i {
   display: none;
 }
 
+/* ---------- Product detail: text ---------- */
+.detail {
+  padding-top: 10px;
+}
+
+.detail-name {
+  margin: 7px 0 8px;
+  font-size: 36px;
+  line-height: 40px;
+}
+
+.detail-rating {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 4px;
+  font-size: 16px;
+  color: #ffc741;
+}
+
+.detail-price {
+  margin-bottom: 12px;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--dark);
+}
+
+.detail-description {
+  margin-bottom: 27px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #cfd7e2;
+}
+
+.detail-colors {
+  margin-bottom: 40px;
+  border: none;
+}
+
+.detail-colors legend {
+  margin-bottom: 12px;
+  padding-bottom: 5px;
+  font-size: 16px;
+  color: var(--dark);
+  border-bottom: 1px solid #cfd7e2;
+}
+
+.detail-colors div {
+  display: flex;
+  gap: 10px;
+}
+
+.detail-colors input {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  appearance: none;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+/* White check mark on the selected color */
+.detail-colors input:checked::before {
+  content: "\f00c";
+  font-family: "Font Awesome 7 Free";
+  font-size: 11px;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.detail-cart {
+  display: flex;
+  gap: 22px;
+  margin-bottom: 35px;
+}
+
+.quantity {
+  display: inline-flex;
+  border: 1px solid #b5b5b5;
+  border-radius: 4px;
+}
+
+.quantity button {
+  width: 30px;
+  height: 38px;
+}
+
+.quantity button:hover {
+  color: var(--green);
+}
+
+.quantity input {
+  width: 36px;
+  height: 38px;
+  text-align: center;
+  border: none;
+  background: none;
+}
+
+.detail-add {
+  min-width: 166px;
+  height: 40px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #ffffff;
+  background-color: var(--green);
+  border-radius: 4px;
+}
+
+.detail-add:hover {
+  background-color: #74952b;
+}
+
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 25px;
+  margin-bottom: 24px;
+  font-size: 12px;
+}
+
+.detail-actions button {
+  font-size: 12px;
+}
+
+.detail-actions i {
+  margin-right: 10px;
+  font-size: 18px;
+  vertical-align: middle;
+}
+
+.detail-actions a:hover,
+.detail-actions button:hover,
+.detail-actions .active,
+.detail-share a:hover {
+  color: var(--green);
+}
+
+.detail-share {
+  display: flex;
+  gap: 25px;
+  font-size: 12px;
+}
+
+.detail-share span {
+  font-weight: 700;
+}
+
+/* ---------- Product detail: tabs ---------- */
+.tabs {
+  grid-column: 1 / -1;
+}
+
+.tab-buttons {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.tab-buttons button {
+  position: relative;
+  padding-bottom: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  text-transform: uppercase;
+}
+
+.tab-buttons button:hover {
+  color: var(--dark);
+}
+
+.tab-buttons .active {
+  color: var(--green);
+}
+
+.tab-buttons .active::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 30px;
+  height: 2px;
+  background-color: var(--green);
+}
+
+.tab {
+  display: none;
+}
+
+.tab.active {
+  display: block;
+}
+
+.tab table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tab td {
+  padding: 8px;
+  border: 1px solid #dee2e6;
+}
+
 /* ---------- Footer ---------- */
 .footer {
   color: #e8e8e8;

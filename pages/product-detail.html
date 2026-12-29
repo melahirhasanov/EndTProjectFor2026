@@ -100,7 +100,7 @@
 
     <section class="product-detail">
       <div class="container">
-        <!-- Images are filled by assets/js/product-detail.js -->
+        <!-- Images, name and price are filled by assets/js/product-detail.js -->
         <div class="gallery">
           <div class="gallery-thumbs">
             <button class="gallery-arrow gallery-up" type="button" aria-label="Previous image"><i class="fa-solid fa-angle-up"></i></button>
@@ -111,6 +111,81 @@
           </div>
           <div class="gallery-main">
             <div class="gallery-main-track"></div>
+          </div>
+        </div>
+
+        <div class="detail">
+          <h2 class="detail-name"></h2>
+          <div class="detail-rating" role="img" aria-label="5 out of 5 stars">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+          </div>
+          <p class="detail-price"></p>
+          <p class="detail-description">There are many variations of passages of Lorem Ipsum available, the majority have
+            suffered alteration in some form, by injected humour, or randomised words which don't look even slightly
+            believable.</p>
+
+          <fieldset class="detail-colors">
+            <legend>Select Color</legend>
+            <div>
+                <input type="radio" name="color" aria-label="Mint" style="background-color: #51bd99">
+                <input type="radio" name="color" aria-label="Green" style="background-color: #83a931">
+                <input type="radio" name="color" aria-label="Red" style="background-color: #c8001e">
+                <input type="radio" name="color" aria-label="Black" style="background-color: #414141">
+            </div>
+          </fieldset>
+
+          <div class="detail-cart">
+            <div class="quantity">
+              <button type="button" data-step="-1" aria-label="Decrease"><i class="fa-solid fa-angle-left"></i></button>
+              <input type="text" inputmode="numeric" value="1" aria-label="Quantity">
+              <button type="button" data-step="1" aria-label="Increase"><i class="fa-solid fa-angle-right"></i></button>
+            </div>
+            <button class="detail-add" type="button">Add to cart</button>
+          </div>
+
+          <div class="detail-actions">
+            <a class="detail-email" href="#"><i class="fa-regular fa-envelope"></i>Email to a friend</a>
+            <button class="detail-wishlist" type="button"><i class="fa-regular fa-heart"></i>Wishlist</button>
+            <button class="detail-print" type="button"><i class="fa-solid fa-print"></i>Print</button>
+          </div>
+
+          <div class="detail-share">
+            <span>Share :</span>
+            <a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.twitter.com" target="_blank" rel="noopener" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+            <a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.pinterest.com" target="_blank" rel="noopener" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <div class="tab-buttons">
+            <button class="active" type="button" data-tab="more-info">More info</button>
+            <button type="button" data-tab="data-sheet">Data sheet</button>
+            <button type="button" data-tab="reviews">Reviews</button>
+          </div>
+          <div class="tab active" id="more-info">
+            <p>Fashion has been creating well-designed collections since 2010. The brand offers feminine designs
+              delivering stylish separates and statement dresses which have since evolved into a full ready-to-wear
+              collection in which every item is a vital part of a woman's wardrobe. The result? Cool, easy, chic looks
+              with youthful elegance and unmistakable signature style. All the beautiful pieces are made in Italy and
+              manufactured with the greatest attention.</p>
+          </div>
+          <div class="tab" id="data-sheet">
+            <table>
+              <tbody>
+                <tr><td>Compositions</td><td>Cotton</td></tr>
+                <tr><td>Styles</td><td>Casual</td></tr>
+                <tr><td>Properties</td><td>Short Sleeve</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tab" id="reviews">
+            <a class="button" href="./contact.html">Be the first to write your review!</a>
           </div>
         </div>
       </div>
