@@ -12,6 +12,7 @@
   <script src="../assets/js/products.js" defer></script>
   <script src="../assets/js/storage.js" defer></script>
   <script src="../assets/js/script.js" defer></script>
+  <script src="../assets/js/cart.js" defer></script>
 </head>
 
 <body data-root="../">
@@ -96,7 +97,52 @@
       <h1>Cart</h1>
     </section>
 
-    <section class="cart"></section>
+    <section class="list-section">
+      <div class="container">
+        <!-- Rows are filled by assets/js/cart.js -->
+        <div class="table-wrapper">
+          <table class="list-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Image</th>
+                <th>Product name</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Total</th>
+                <th>Remove</th>
+              </tr>
+            </thead>
+            <tbody class="cart-rows"></tbody>
+          </table>
+        </div>
+
+        <div class="cart-bottom">
+          <div class="cart-buttons">
+            <a class="button" href="./shop.html">Continue Shopping</a>
+            <button class="button update-cart" type="button">Update cart</button>
+          </div>
+
+          <div class="cart-coupon">
+            <h2>Discount Code</h2>
+            <p>Enter your coupon code if you have</p>
+            <form class="coupon-form">
+              <input type="text" placeholder="Coupon Code" aria-label="Coupon code" required>
+              <button class="button" type="submit">Apply coupon</button>
+            </form>
+            <p class="form-message coupon-message" role="status"></p>
+          </div>
+
+          <div class="cart-checkout">
+            <h2>Process Checkout</h2>
+            <p><span>Subtotal</span><span class="cart-subtotal"></span></p>
+            <p class="cart-grand"><span>Grand total</span><span class="cart-total"></span></p>
+            <button class="button checkout-button" type="button">Process to checkout</button>
+            <p class="form-message checkout-message" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
