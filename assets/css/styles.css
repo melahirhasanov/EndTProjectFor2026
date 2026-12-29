@@ -692,6 +692,68 @@ i {
   text-align: center;
 }
 
+/* ---------- Home: customer reviews ---------- */
+.testimonial {
+  padding: 100px 0 65px;
+  text-align: center;
+  background: var(--light-dark) url("../images/bg/testimonial.png") no-repeat center / cover;
+}
+
+.testimonial-slider {
+  max-width: 800px;
+  margin: 0 auto;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.testimonial-track {
+  display: flex;
+}
+
+.review {
+  flex: 0 0 100%;
+}
+
+.review img {
+  width: 114px;
+  height: 114px;
+  margin: 0 auto 27px;
+  border-radius: 50%;
+}
+
+.review p {
+  margin-bottom: 22px;
+  font-size: 20px;
+  font-style: italic;
+  line-height: 30px;
+  color: var(--dark);
+}
+
+.review h3 {
+  font-size: 20px;
+  line-height: 30px;
+}
+
+.testimonial-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 90px;
+}
+
+.testimonial-dots button {
+  border-color: transparent;
+}
+
+.testimonial-dots button::before {
+  background-color: var(--gray);
+}
+
+.testimonial-dots button:hover,
+.testimonial-dots .active {
+  border-color: var(--gray);
+}
+
 /* ---------- Footer ---------- */
 .footer {
   color: #e8e8e8;

@@ -19,3 +19,15 @@ heroDots.forEach((dot, index) => {
 });
 
 addSwipe(hero, (step) => showHeroSlide(heroIndex + step));
+
+// ---------- Customer reviews ----------
+const reviewDots = [...document.querySelectorAll(".testimonial-dots button")];
+const reviews = createCarousel(document.querySelector(".testimonial-track"), {
+  onChange: (index) => setActive(reviewDots, index),
+});
+
+reviewDots.forEach((dot, index) => {
+  dot.addEventListener("click", () => reviews.goTo(index));
+});
+
+addSwipe(document.querySelector(".testimonial-slider"), reviews.move);
