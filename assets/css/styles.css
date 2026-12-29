@@ -997,6 +997,97 @@ i {
   border: none;
 }
 
+/* ---------- Product detail: gallery ---------- */
+.product-detail {
+  padding: 110px 0 90px;
+}
+
+.product-detail .container {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 60px 24px;
+}
+
+.gallery {
+  --thumb: 155px;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  min-width: 0;
+  padding-right: 41px;
+}
+
+.gallery-thumbs {
+  position: relative;
+  flex: 0 0 var(--thumb);
+}
+
+/* Three thumbnails are visible, each has 10px above and below */
+.gallery-thumbs-window {
+  height: calc(3 * (var(--thumb) + 20px));
+  overflow: hidden;
+}
+
+.gallery-thumbs-track {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.gallery-thumbs-track img {
+  flex: 0 0 calc(100% / 3);
+  min-height: 0;
+  padding: 10px 0;
+  cursor: pointer;
+}
+
+.gallery-arrow {
+  position: absolute;
+  left: 50%;
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  font-size: 16px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.15);
+  transform: translateX(-50%);
+}
+
+.gallery-arrow:hover {
+  color: #ffffff;
+  background-color: var(--green);
+}
+
+.gallery-up {
+  top: -7px;
+}
+
+.gallery-down {
+  bottom: -7px;
+}
+
+.gallery-main {
+  flex: 1;
+  min-width: 0;
+  margin-top: 10px;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.gallery-main-track {
+  display: flex;
+}
+
+.gallery-main-track img {
+  flex: 0 0 100%;
+  width: 100%;
+}
+
+.gallery.single .gallery-thumbs {
+  display: none;
+}
+
 /* ---------- Footer ---------- */
 .footer {
   color: #e8e8e8;

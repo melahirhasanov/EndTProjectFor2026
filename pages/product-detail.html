@@ -12,6 +12,8 @@
   <script src="../assets/js/products.js" defer></script>
   <script src="../assets/js/storage.js" defer></script>
   <script src="../assets/js/script.js" defer></script>
+  <script src="../assets/js/slider.js" defer></script>
+  <script src="../assets/js/product-detail.js" defer></script>
 </head>
 
 <body data-root="../">
@@ -96,7 +98,23 @@
       <h1>Product details</h1>
     </section>
 
-    <section class="product-detail"></section>
+    <section class="product-detail">
+      <div class="container">
+        <!-- Images are filled by assets/js/product-detail.js -->
+        <div class="gallery">
+          <div class="gallery-thumbs">
+            <button class="gallery-arrow gallery-up" type="button" aria-label="Previous image"><i class="fa-solid fa-angle-up"></i></button>
+            <div class="gallery-thumbs-window">
+              <div class="gallery-thumbs-track"></div>
+            </div>
+            <button class="gallery-arrow gallery-down" type="button" aria-label="Next image"><i class="fa-solid fa-angle-down"></i></button>
+          </div>
+          <div class="gallery-main">
+            <div class="gallery-main-track"></div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
